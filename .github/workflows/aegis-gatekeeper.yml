@@ -1,0 +1,38 @@
+name: AegisIAM CI & Pre-Merge Security Gatekeeper
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  backend-and-cli-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run unit & security baseline tests
+        run: pytest backend/tests/test_aegis_iam.py -v
+      - name: Run AegisIAM Baseline Gatekeeper on SAP PaPM Baseline
+        run: python cli/aegis_iam.py scan --scenario sap_papm_cert --fail-on-critical
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build & type-check Next.js dashboard
+        run: npm run build
