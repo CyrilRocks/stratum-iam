@@ -1,4 +1,4 @@
-package aegisiam.baseline
+package StratumIAM.baseline
 
 import rego.v1
 

@@ -67,7 +67,7 @@ def generate_markdown_report(
             "## 5. 30-Day Remediation Roadmap",
             "1. **Immediate (0–48 hrs):** Eliminate `0.0.0.0/0` ingress on DB/admin ports, block public PII storage, and require signed SAML assertions.",
             "2. **Short-Term (Week 1–2):** Migrate standing administrators to Just-in-Time (JIT) PAM leases with Conditional Access & FIDO2 MFA.",
-            "3. **Continuous (Week 3+):** Enforce `aegis-iam` OPA gatekeeper in CI/CD so non-compliant Terraform plans are blocked pre-merge.",
+            "3. **Continuous (Week 3+):** Enforce `stratum-iam` OPA gatekeeper in CI/CD so non-compliant Terraform plans are blocked pre-merge.",
         ]
     )
     return "\n".join(lines)

@@ -1,4 +1,4 @@
-"""AegisIAM CLI & CI/CD Pre-Merge Minimum Security Baseline Gatekeeper."""
+"""StratumIAM CLI & CI/CD Pre-Merge Minimum Security Baseline Gatekeeper."""
 from __future__ import annotations
 
 import argparse
@@ -18,8 +18,8 @@ from app.engine.importer import parse_raw_payload_to_snapshot  # noqa: E402
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="aegis-iam",
-        description="AegisIAM Multi-Cloud Minimum Security Baseline & IAM Gatekeeper CLI",
+        prog="stratum-iam",
+        description="StratumIAM Multi-Cloud Minimum Security Baseline & IAM Gatekeeper CLI",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
         else:
-            print(f"\n=== AegisIAM Baseline Gatekeeper: {snapshot.name} ===")
+            print(f"\n=== StratumIAM Baseline Gatekeeper: {snapshot.name} ===")
             print(
                 f"Readiness Score : {assessment.readiness_score}% [{assessment.certification_status}]"
             )

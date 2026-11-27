@@ -108,7 +108,7 @@ def parse_raw_payload_to_snapshot(raw_text: str, name: str = "Custom Uploaded En
 
     if not tf_resources:
         raise ValueError(
-            "Unsupported JSON format. Provide an AegisIAM snapshot, AWS IAM Policy ('Statement'), or Terraform plan ('planned_values')."
+            "Unsupported JSON format. Provide an StratumIAM snapshot, AWS IAM Policy ('Statement'), or Terraform plan ('planned_values')."
         )
 
     for idx, res in enumerate(tf_resources, start=1):

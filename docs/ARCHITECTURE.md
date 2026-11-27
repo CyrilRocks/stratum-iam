@@ -1,11 +1,11 @@
-# AegisIAM System Architecture
+# StratumIAM System Architecture
 
 ## 1. Component Architecture
 
 ```mermaid
 flowchart LR
     UI["Next.js Control Plane"] --> API["FastAPI Gateway"]
-    CLI["aegis-iam CLI / GitHub Action"] --> BASE["OPA & MSB Baseline Engine"]
+    CLI["stratum-iam CLI / GitHub Action"] --> BASE["OPA & MSB Baseline Engine"]
     API --> BASE
     API --> GRAPH["NetworkX IAM Blast-Radius Engine"]
     API --> JIT["JIT PAM & Conditional Access Engine"]

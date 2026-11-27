@@ -1,6 +1,6 @@
-# AegisIAM Threat Model
+# StratumIAM Threat Model
 
-How AegisIAM secures its own control plane:
+How StratumIAM secures its own control plane:
 
 | Threat Vector | Control Implemented |
 | :--- | :--- |

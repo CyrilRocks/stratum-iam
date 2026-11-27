@@ -272,7 +272,7 @@ export async function downloadReportMarkdown(scenarioId: string): Promise<void> 
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `aegisiam-${scenarioId}-report.md`;
+  a.download = `StratumIAM-${scenarioId}-report.md`;
   document.body.appendChild(a);
   a.click();
   a.remove();

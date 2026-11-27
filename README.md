@@ -1,13 +1,13 @@
-# AegisIAM — Autonomous Multi-Cloud IAM, Minimum Security Baseline & AI Security Platform
+# StratumIAM — Autonomous Multi-Cloud IAM, Minimum Security Baseline & AI Security Platform
 
-[![CI & Baseline Gatekeeper](https://github.com/CyrilRocks/aegis-iam/actions/workflows/aegis-gatekeeper.yml/badge.svg)](https://github.com/CyrilRocks/aegis-iam/actions/workflows/aegis-gatekeeper.yml)
+[![CI & Baseline Gatekeeper](https://github.com/CyrilRocks/stratum-iam/actions/workflows/stratum-gatekeeper.yml/badge.svg)](https://github.com/CyrilRocks/stratum-iam/actions/workflows/stratum-gatekeeper.yml)
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.165-009688)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black)
 ![OPA](https://img.shields.io/badge/Policy-OPA%20%2F%20Rego-7D9199)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**AegisIAM** is an end-to-end **Multi-Cloud IAM Automation, CSPM Minimum Security Baseline, Just-in-Time (JIT) PAM, and AI Security Analytics** platform. It automates pre-deployment Infosec baseline reviews, maps transitive IAM blast-radius attack paths across hybrid/multi-cloud environments, eliminates standing admin privileges, and detects behavioral identity anomalies in SIEM telemetry.
+**StratumIAM** is an end-to-end **Multi-Cloud IAM Automation, CSPM Minimum Security Baseline, Just-in-Time (JIT) PAM, and AI Security Analytics** platform. It automates pre-deployment Infosec baseline reviews, maps transitive IAM blast-radius attack paths across hybrid/multi-cloud environments, eliminates standing admin privileges, and detects behavioral identity anomalies in SIEM telemetry.
 
 ---
 
@@ -34,7 +34,7 @@
 
 ### 5. Consulting-Grade Infosec Reports & CI/CD Pre-Merge Gatekeeper
 - Generates downloadable Markdown Infosec Assessment & 30-Day Remediation Roadmaps (`GET /api/scenarios/{id}/report`).
-- Includes `cli/aegis_iam.py` and a GitHub Actions gatekeeper workflow ([aegis-gatekeeper.yml](.github/workflows/aegis-gatekeeper.yml)) to block non-compliant IaC/IAM changes pre-merge.
+- Includes `cli/stratum_iam.py` and a GitHub Actions gatekeeper workflow ([stratum-gatekeeper.yml](.github/workflows/stratum-gatekeeper.yml)) to block non-compliant IaC/IAM changes pre-merge.
 
 ---
 
@@ -109,11 +109,11 @@ Open **http://localhost:3000** — loads directly in **Live Enterprise Sandbox**
 ### 3. Run the CLI Gatekeeper & Tests
 ```bash
 # Run pytest suite
-pytest backend/tests/test_aegis_iam.py -v
+pytest backend/tests/test_stratum_iam.py -v
 
 # Scan a built-in scenario or your own Terraform/IAM JSON file
-python cli/aegis_iam.py scan --scenario healthcare_migration --fail-on-critical
-python cli/aegis_iam.py scan --file path/to/tfplan.json
+python cli/stratum_iam.py scan --scenario healthcare_migration --fail-on-critical
+python cli/stratum_iam.py scan --file path/to/tfplan.json
 ```
 
 ### 4. Run Full Stack with Docker
@@ -126,12 +126,12 @@ docker compose up --build
 ## Free Cloud Deployment (One-Click Public Portfolio Demo)
 
 ### Option A: One-Click Vercel Deploy (Zero Backend Setup Needed)
-AegisIAM includes a **full zero-config built-in sandbox engine** inside `frontend/` so recruiters and hiring managers can click your Vercel URL and immediately test every single feature (CSPM baselines, interactive IAM attack-path graph, JIT PAM auto-revocation, ML threat simulation, custom Terraform/IAM scanner, and Markdown report export) with **zero login and zero cold-start**.
+StratumIAM includes a **full zero-config built-in sandbox engine** inside `frontend/` so recruiters and hiring managers can click your Vercel URL and immediately test every single feature (CSPM baselines, interactive IAM attack-path graph, JIT PAM auto-revocation, ML threat simulation, custom Terraform/IAM scanner, and Markdown report export) with **zero login and zero cold-start**.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCyrilRocks%2Faegis-iam&root-directory=frontend)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCyrilRocks%2Fstratum-iam&root-directory=frontend)
 
 Or in [Vercel](https://vercel.com/new):
-1. Import `CyrilRocks/aegis-iam`.
+1. Import `CyrilRocks/stratum-iam`.
 2. Set **Root Directory** to `frontend`.
 3. Click **Deploy** (no environment variables required!).
 

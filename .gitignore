@@ -8,3 +8,5 @@ node_modules/
 out/
 .env
 .env.local
+
+venv/

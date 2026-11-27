@@ -5,7 +5,7 @@ services:
       - "8000:8000"
     environment:
       - CORS_ORIGINS=http://localhost:3000
-      - AEGIS_DB_PATH=/tmp/aegis_iam.db
+      - STRATUM_DB_PATH=/tmp/stratum_iam.db
 
   frontend:
     build:

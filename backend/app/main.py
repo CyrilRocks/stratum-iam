@@ -23,10 +23,10 @@ from app.models import (
     TelemetryEvent,
 )
 
-DB_PATH = Path(os.getenv("AEGIS_DB_PATH", str(Path(__file__).resolve().parent.parent / "aegis_iam.db")))
+DB_PATH = Path(os.getenv("STRATUM_DB_PATH", str(Path(__file__).resolve().parent.parent / "stratum_iam.db")))
 
 app = FastAPI(
-    title="AegisIAM API",
+    title="StratumIAM API",
     description="Autonomous Multi-Cloud IAM, Minimum Security Baseline CSPM & AI Security Platform",
     version="1.0.0",
 )
@@ -64,7 +64,7 @@ class SimulateTelemetryRequest(BaseModel):
 
 @app.get("/health")
 async def health() -> dict[str, str]:
-    return {"status": "ok", "service": "aegis-iam"}
+    return {"status": "ok", "service": "stratum-iam"}
 
 
 @app.get("/api/scenarios")
@@ -272,7 +272,7 @@ async def contain_anomalous_session(event_id: str) -> dict[str, object]:
         raise HTTPException(status_code=404, detail=f"Telemetry event '{event_id}' not found")
     DETECTOR.contain_event(event_id)
     JIT_MANAGER._append_audit(
-        "aegis-soar-responder",
+        "stratum-soar-responder",
         "SESSION_CONTAINED_AND_REVOKED",
         ev.actor,
         "CONTAINED",

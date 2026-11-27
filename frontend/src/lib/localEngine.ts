@@ -1234,7 +1234,7 @@ const auditStore: AuditEntry[] = [
   {
     seq: 2,
     timestamp: new Date(Date.now() - 15 * 60_000).toISOString(),
-    actor: "aegis-ttl-reaper",
+    actor: "stratum-ttl-reaper",
     action: "JIT_LEASE_AUTO_REVOKED",
     target: "SAP-PaPM-Tenant-Admin",
     outcome: "REVOKED",
@@ -1275,7 +1275,7 @@ async function expireLeasesLocal() {
     if (lease.status === "ACTIVE" && lease.expires_at && Date.parse(lease.expires_at) <= now) {
       lease.status = "EXPIRED";
       lease.revoked_at = new Date(now).toISOString();
-      await appendAuditLocal("aegis-ttl-reaper", "JIT_LEASE_AUTO_REVOKED", lease.role_id, "EXPIRED", {
+      await appendAuditLocal("stratum-ttl-reaper", "JIT_LEASE_AUTO_REVOKED", lease.role_id, "EXPIRED", {
         lease_id: lease.lease_id,
         requester: lease.requester,
       });
@@ -1561,7 +1561,7 @@ export async function localScanCustom(name: string, rawJson: string): Promise<{ 
     ?.root_module?.resources;
   if (!planned || planned.length === 0) {
     throw new Error(
-      "Unsupported JSON. Provide an AegisIAM snapshot, AWS IAM Policy ('Statement'), or Terraform plan ('planned_values')."
+      "Unsupported JSON. Provide an StratumIAM snapshot, AWS IAM Policy ('Statement'), or Terraform plan ('planned_values')."
     );
   }
 
@@ -1813,7 +1813,7 @@ export async function localContainTelemetry(eventId: string) {
   const ev = telemetryStore.find((e) => e.event_id === eventId);
   if (!ev) throw new Error("Event not found");
   containedEvents.add(eventId);
-  await appendAuditLocal("aegis-soar-responder", "SESSION_CONTAINED_AND_REVOKED", ev.actor, "CONTAINED", {
+  await appendAuditLocal("stratum-soar-responder", "SESSION_CONTAINED_AND_REVOKED", ev.actor, "CONTAINED", {
     event_id: eventId,
     source_ip: ev.source_ip,
   });

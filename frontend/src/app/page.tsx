@@ -71,7 +71,7 @@ const SAMPLE_TF_JSON = `{
   }
 }`;
 
-export default function AegisDashboardPage() {
+export default function StratumDashboardPage() {
   const [scenarios, setScenarios] = useState<ScenarioSummary[]>([]);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>("healthcare_migration");
   const [overview, setOverview] = useState<ScenarioOverview | null>(null);
@@ -128,7 +128,7 @@ export default function AegisDashboardPage() {
       setAuditEntries(auditData.entries);
       setAuditValid(auditData.chain_verification.valid);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to connect to AegisIAM backend");
+      setError(err instanceof Error ? err.message : "Failed to connect to StratumIAM backend");
     } finally {
       setLoading(false);
     }
@@ -276,7 +276,7 @@ export default function AegisDashboardPage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold tracking-tight text-white">AegisIAM</h1>
+                <h1 className="text-lg font-bold tracking-tight text-white">StratumIAM</h1>
                 <span className="rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
                   Live Enterprise Sandbox
                 </span>

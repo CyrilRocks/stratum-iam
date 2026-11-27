@@ -7,7 +7,7 @@ frontend:
 	cd frontend && npm run dev
 
 test:
-	cd backend && .venv/Scripts/python.exe -m pytest tests/test_aegis_iam.py -v
+	cd backend && .venv/Scripts/python.exe -m pytest tests/test_stratum_iam.py -v
 
 cli:
-	backend/.venv/Scripts/python.exe cli/aegis_iam.py scan --scenario healthcare_migration
+	backend/.venv/Scripts/python.exe cli/stratum_iam.py scan --scenario healthcare_migration

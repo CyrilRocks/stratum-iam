@@ -157,7 +157,7 @@ class JITPAMManager:
             duration_minutes=30,
         )
         self._append_audit(
-            "aegis-ttl-reaper",
+            "stratum-ttl-reaper",
             "JIT_LEASE_AUTO_REVOKED",
             "SAP-PaPM-Tenant-Admin",
             "REVOKED",
@@ -239,7 +239,7 @@ class JITPAMManager:
                 )
                 self._conn.commit()
                 self._append_audit(
-                    "aegis-ttl-reaper",
+                    "stratum-ttl-reaper",
                     "JIT_LEASE_AUTO_REVOKED",
                     row["role_id"],
                     "EXPIRED",
