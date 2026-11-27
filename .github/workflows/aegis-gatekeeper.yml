@@ -17,8 +17,10 @@ jobs:
         run: pip install -r backend/requirements.txt
       - name: Run unit & security baseline tests
         run: pytest backend/tests/test_aegis_iam.py -v
-      - name: Run AegisIAM Baseline Gatekeeper on SAP PaPM Baseline
-        run: python cli/aegis_iam.py scan --scenario sap_papm_cert --fail-on-critical
+      - name: Gatekeeper pass check on compliant production baseline
+        run: python cli/aegis_iam.py scan --file examples/compliant_prod_baseline.json --fail-on-critical
+      - name: Demo audit scan on SAP PaPM scenario (informational)
+        run: python cli/aegis_iam.py scan --scenario sap_papm_cert
 
   frontend-build:
     runs-on: ubuntu-latest

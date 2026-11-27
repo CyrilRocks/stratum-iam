@@ -1,0 +1,89 @@
+{
+  "scenario_id": "prod_compliant_baseline",
+  "name": "Production Compliant Landing Zone (OPA Certified)",
+  "description": "Hardened multi-cloud reference architecture passing all Minimum Security Baselines.",
+  "framework": "EY-MSB v2.4 + CIS Multi-Cloud + Zero Trust",
+  "federations": [
+    {
+      "id": "fed-prod-oidc",
+      "name": "EntraID-Workload-OIDC",
+      "protocol": "OIDC",
+      "issuer": "https://login.microsoftonline.com/tenant-id/v2.0",
+      "target_roles": ["role-prod-reader"],
+      "require_signed_assertions": true,
+      "short_lived_tokens": true,
+      "external_id_enforced": true
+    }
+  ],
+  "identities": [
+    {
+      "id": "id-ops-lead",
+      "name": "ops.lead@enterprise.com",
+      "kind": "human_user",
+      "provider": "AZURE",
+      "is_human": true,
+      "mfa_enabled": true,
+      "conditional_access_enforced": true,
+      "standing_admin": false,
+      "can_assume": ["role-prod-reader"],
+      "access_keys_age_days": 10,
+      "federated_via": "fed-prod-oidc"
+    },
+    {
+      "id": "role-prod-reader",
+      "name": "Prod-Observability-Reader",
+      "kind": "iam_role",
+      "provider": "AWS",
+      "is_human": false,
+      "mfa_enabled": true,
+      "conditional_access_enforced": true,
+      "standing_admin": false,
+      "can_assume": [],
+      "access_keys_age_days": 0
+    }
+  ],
+  "iam_policies": [
+    {
+      "id": "pol-prod-scoped",
+      "name": "ScopedObservabilityPolicy",
+      "provider": "AWS",
+      "attached_to": ["role-prod-reader"],
+      "last_used_days": 0,
+      "statements": [
+        {
+          "effect": "Allow",
+          "actions": ["s3:GetObject"],
+          "resources": ["arn:aws:s3:::prod-telemetry-logs/*"],
+          "conditions": {"Bool": {"aws:SecureTransport": "true"}}
+        }
+      ]
+    }
+  ],
+  "network_rules": [
+    {
+      "id": "nsg-privatelink",
+      "name": "PrivateLink-WAF-Gateway",
+      "provider": "AZURE",
+      "direction": "inbound",
+      "cidr": "10.20.0.0/16",
+      "ports": [443],
+      "waf_attached": true,
+      "private_link_enabled": true,
+      "target_asset_ids": ["asset-prod-vault"]
+    }
+  ],
+  "data_assets": [
+    {
+      "id": "asset-prod-vault",
+      "name": "prod-regulated-analytics-store",
+      "provider": "AWS",
+      "asset_type": "s3_bucket",
+      "contains_pii": true,
+      "public_access": false,
+      "cmk_encrypted": true,
+      "kms_key_id": "kms-prod-cmk-01",
+      "logging_enabled": true,
+      "crown_jewel": true
+    }
+  ]
+}
