@@ -123,9 +123,21 @@ docker compose up --build
 
 ---
 
-## Free Cloud Deployment (For Public Portfolio Links)
+## Free Cloud Deployment (One-Click Public Portfolio Demo)
+
+### Option A: One-Click Vercel Deploy (Zero Backend Setup Needed)
+AegisIAM includes a **full zero-config built-in sandbox engine** inside `frontend/` so recruiters and hiring managers can click your Vercel URL and immediately test every single feature (CSPM baselines, interactive IAM attack-path graph, JIT PAM auto-revocation, ML threat simulation, custom Terraform/IAM scanner, and Markdown report export) with **zero login and zero cold-start**.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCyrilRocks%2Faegis-iam&root-directory=frontend)
+
+Or in [Vercel](https://vercel.com/new):
+1. Import `CyrilRocks/aegis-iam`.
+2. Set **Root Directory** to `frontend`.
+3. Click **Deploy** (no environment variables required!).
+
+### Option B: Full Python FastAPI + Next.js Split Deploy
 1. **Backend (Render / Fly.io):** Deploy `backend/` using [backend/Dockerfile](backend/Dockerfile) on port `8000`, setting `CORS_ORIGINS=https://your-vercel-app.vercel.app`.
-2. **Frontend (Vercel):** Import the repository with root directory `frontend/` and set environment variable `NEXT_PUBLIC_API_URL=https://your-backend-url`.
+2. **Frontend (Vercel):** Set `NEXT_PUBLIC_API_URL=https://your-backend-url` so the dashboard connects to the Python FastAPI + `scikit-learn` + SQLite backend.
 
 ---
 

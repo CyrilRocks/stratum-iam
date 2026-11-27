@@ -1,5 +1,22 @@
-export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://127.0.0.1:8000";
+import {
+  localApplyAllFixes,
+  localApproveLease,
+  localContainTelemetry,
+  localGenerateMarkdownReport,
+  localGetAudit,
+  localGetOverview,
+  localListJitLeases,
+  localListScenarios,
+  localListTelemetry,
+  localRemediateFinding,
+  localRequestJitAccess,
+  localRevokeLease,
+  localScanCustom,
+  localSimulateTelemetry,
+} from "./localEngine";
+
+export const CONFIGURED_API_BASE = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "";
+export const API_BASE = CONFIGURED_API_BASE || "http://127.0.0.1:8000";
 
 export interface ScenarioSummary {
   scenario_id: string;
@@ -148,18 +165,116 @@ export interface AuditEntry {
   entry_hash: string;
 }
 
-export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers || {}),
-    },
-    cache: "no-store",
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(text || `Request failed with status ${res.status}`);
+let useStandaloneSandbox: boolean | null = null;
+
+export function isStandaloneMode(): boolean {
+  return useStandaloneSandbox === true;
+}
+
+async function dispatchLocal(path: string, init?: RequestInit): Promise<unknown> {
+  const method = (init?.method || "GET").toUpperCase();
+  const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : {};
+
+  if (path === "/api/scenarios") return localListScenarios();
+
+  const overviewMatch = path.match(/^\/api\/scenarios\/([^/]+)\/overview$/);
+  if (overviewMatch) return localGetOverview(overviewMatch[1]);
+
+  if (path === "/api/scan/custom" && method === "POST") {
+    return localScanCustom(String(body.name || "Custom Scan"), String(body.raw_json || ""));
   }
-  return res.json() as Promise<T>;
+
+  const applyAllMatch = path.match(/^\/api\/remediate\/([^/]+)\/apply-all$/);
+  if (applyAllMatch && method === "POST") return localApplyAllFixes(applyAllMatch[1]);
+
+  const remMatch = path.match(/^\/api\/remediate\/([^/]+)\/([^/]+)$/);
+  if (remMatch && method === "POST") return localRemediateFinding(remMatch[1], remMatch[2]);
+
+  if (path === "/api/jit/leases") return localListJitLeases();
+  if (path === "/api/jit/request" && method === "POST") {
+    return localRequestJitAccess(body as Parameters<typeof localRequestJitAccess>[0]);
+  }
+  const approveMatch = path.match(/^\/api\/jit\/([^/]+)\/approve$/);
+  if (approveMatch && method === "POST") {
+    return localApproveLease(
+      approveMatch[1],
+      (body.ttl_override_seconds as number | null | undefined) ?? null
+    );
+  }
+  const revokeMatch = path.match(/^\/api\/jit\/([^/]+)\/revoke$/);
+  if (revokeMatch && method === "POST") return localRevokeLease(revokeMatch[1]);
+
+  if (path === "/api/audit") return localGetAudit();
+  if (path === "/api/telemetry") return localListTelemetry();
+  if (path === "/api/telemetry/simulate" && method === "POST") {
+    return localSimulateTelemetry(body as { mode: string; actor: string; provider: string });
+  }
+  const containMatch = path.match(/^\/api\/telemetry\/([^/]+)\/contain$/);
+  if (containMatch && method === "POST") return localContainTelemetry(containMatch[1]);
+
+  throw new Error(`Unsupported endpoint in sandbox mode: ${method} ${path}`);
+}
+
+function shouldTryRemoteBackend(): boolean {
+  if (CONFIGURED_API_BASE) return true;
+  if (typeof window === "undefined") return false;
+  return window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+}
+
+export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  if (useStandaloneSandbox !== true && shouldTryRemoteBackend()) {
+    try {
+      const res = await fetch(`${API_BASE}${path}`, {
+        ...init,
+        headers: {
+          "Content-Type": "application/json",
+          ...(init?.headers || {}),
+        },
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || `Request failed with status ${res.status}`);
+      }
+      useStandaloneSandbox = false;
+      return (await res.json()) as T;
+    } catch (err) {
+      // Only fall back on network errors; surface validation errors from a live backend
+      if (err instanceof TypeError || !CONFIGURED_API_BASE) {
+        useStandaloneSandbox = true;
+      } else {
+        throw err;
+      }
+    }
+  } else {
+    useStandaloneSandbox = true;
+  }
+
+  return (await dispatchLocal(path, init)) as T;
+}
+
+export async function downloadReportMarkdown(scenarioId: string): Promise<void> {
+  let content = "";
+  if (useStandaloneSandbox !== true && shouldTryRemoteBackend()) {
+    try {
+      const res = await fetch(`${API_BASE}/api/scenarios/${scenarioId}/report`);
+      if (res.ok) {
+        content = await res.text();
+      }
+    } catch {
+      // fallback to local report generator
+    }
+  }
+  if (!content) {
+    content = localGenerateMarkdownReport(scenarioId);
+  }
+  const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `aegisiam-${scenarioId}-report.md`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
 }

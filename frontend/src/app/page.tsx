@@ -31,6 +31,7 @@ import {
   ScenarioSummary,
   TelemetryAnomaly,
   apiFetch,
+  downloadReportMarkdown,
 } from "@/lib/api";
 
 type TabId = "cspm" | "graph" | "jit" | "ai_siem" | "upload";
@@ -308,14 +309,13 @@ export default function AegisDashboardPage() {
               Simulate Full Hardening
             </button>
 
-            <a
-              href={`${API_BASE}/api/scenarios/${selectedScenarioId}/report`}
-              download={`aegisiam-${selectedScenarioId}-report.md`}
+            <button
+              onClick={() => downloadReportMarkdown(selectedScenarioId)}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-slate-500"
             >
               <Download className="h-3.5 w-3.5 text-cyan-400" />
               Infosec Report (.md)
-            </a>
+            </button>
           </div>
         </div>
       </header>
